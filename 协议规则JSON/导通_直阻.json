@@ -1,0 +1,123 @@
+{
+  "name": "55地址仪器-状态与测试数据自动解析",
+  "rule": {
+    "cases": [
+      {
+        "name": "仪器状态",
+        "matches": [
+          {
+            "start": 5,
+            "length": 1,
+            "type": "ascii",
+            "value": "G"
+          }
+        ],
+        "fields": [
+          {
+            "name": "当前档位",
+            "start": 6,
+            "length": 1,
+            "type": "ascii",
+            "trim": true
+          },
+          {
+            "name": "仪器状态",
+            "start": 7,
+            "length": 1,
+            "type": "hex",
+            "map": {
+              "01": "空闲状态（未测试或测试结束）",
+              "02": "正在充电（测试电流尚未稳定）",
+              "03": "测试状态（充电结束，尚未产生测试数据）",
+              "04": "正在放电（测试电流已断开）"
+            }
+          }
+        ]
+      },
+      {
+        "name": "测试电流",
+        "matches": [
+          {
+            "start": 5,
+            "length": 1,
+            "type": "ascii",
+            "value": "I"
+          }
+        ],
+        "fields": [
+          {
+            "name": "当前档位",
+            "start": 6,
+            "length": 1,
+            "type": "ascii",
+            "trim": true
+          },
+          {
+            "name": "测试电流",
+            "start": 7,
+            "length": 7,
+            "type": "ascii",
+            "trim": true,
+            "unit": "A"
+          }
+        ]
+      },
+      {
+        "name": "测试电阻",
+        "matches": [
+          {
+            "start": 5,
+            "length": 2,
+            "type": "ascii",
+            "value": "R1"
+          }
+        ],
+        "fields": [
+          {
+            "name": "当前档位",
+            "start": 6,
+            "length": 1,
+            "type": "ascii",
+            "trim": true
+          },
+          {
+            "name": "测试电阻",
+            "start": 7,
+            "length": 7,
+            "type": "ascii",
+            "trim": true,
+            "unit": "Ω"
+          }
+        ]
+      },
+      {
+        "name": "折算电阻",
+        "matches": [
+          {
+            "start": 5,
+            "length": 2,
+            "type": "ascii",
+            "value": "R2"
+          }
+        ],
+        "fields": [
+          {
+            "name": "当前档位",
+            "start": 6,
+            "length": 1,
+            "type": "ascii",
+            "trim": true
+          },
+          {
+            "name": "折算电阻",
+            "start": 7,
+            "length": 7,
+            "type": "ascii",
+            "trim": true,
+            "unit": "Ω"
+          }
+        ]
+      }
+    ]
+  }
+}

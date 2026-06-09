@@ -1,0 +1,89 @@
+{
+  "name": "56地址仪器-测试数据",
+  "rule": {
+    "fields": [
+      {
+        "name": "测试档位",
+        "start": 6,
+        "length": 1,
+        "type": "ascii",
+        "trim": true,
+        "map": {
+          "1": "1（100A）"
+        }
+      },
+      {
+        "name": "设置时间",
+        "start": 7,
+        "length": 4,
+        "type": "mmss"
+      },
+      {
+        "name": "打印方式",
+        "start": 11,
+        "length": 1,
+        "type": "ascii",
+        "trim": true,
+        "map": {
+          "0": "手动打印",
+          "1": "自动打印"
+        }
+      },
+      {
+        "name": "报警状态",
+        "start": 12,
+        "length": 1,
+        "type": "ascii",
+        "trim": true,
+        "map": {
+          "0": "无报警",
+          "1": "有报警"
+        }
+      },
+      {
+        "name": "测试状态",
+        "start": 13,
+        "length": 1,
+        "type": "ascii",
+        "trim": true,
+        "map": {
+          "0": "就绪，可以启动测试",
+          "1": "测试准备状态",
+          "2": "计算增益",
+          "3": "正在测试",
+          "4": "测试完成"
+        }
+      },
+      {
+        "name": "已测试时间",
+        "start": 15,
+        "length": 4,
+        "type": "mmss"
+      },
+      {
+        "name": "测试电流",
+        "start": 20,
+        "length": 5,
+        "type": "ascii",
+        "trim": true,
+        "unit": "A"
+      },
+      {
+        "name": "测试电压",
+        "start": 26,
+        "length": 6,
+        "type": "ascii",
+        "trim": true,
+        "unit": "V"
+      },
+      {
+        "name": "测试电阻",
+        "start": 33,
+        "length": 6,
+        "type": "ascii",
+        "trim": true,
+        "unit": "Ω"
+      }
+    ]
+  }
+}

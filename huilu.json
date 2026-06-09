@@ -1,0 +1,183 @@
+{
+  "protocol": "ResistanceTesterResponse",
+  "description": "测试仪实际回传报文解析配置",
+  "raw_hex": "7E 35 36 33 34 57 31 30 31 35 39 31 30 33 54 30 30 32 31 49 34 36 2E 34 33 56 37 30 39 2E 37 6D 52 31 35 2E 32 38 6D 15 0D",
+  "frame": {
+    "head": {
+      "offset": 0,
+      "length": 1,
+      "hex": "7E",
+      "description": "报文头"
+    },
+    "slave_address": {
+      "offset": 1,
+      "length": 2,
+      "hex": "35 36",
+      "ascii": "56",
+      "description": "从机地址，2字节ASCII码，高字节在前"
+    },
+    "command_or_type": {
+      "offset": 3,
+      "length": 2,
+      "hex": "33 34",
+      "ascii": "34",
+      "description": "命令/类型字段，实际含义按协议定义"
+    },
+    "data": {
+      "offset": 5,
+      "length": 35,
+      "hex": "57 31 30 31 35 39 31 30 33 54 30 30 32 31 49 34 36 2E 34 33 56 37 30 39 2E 37 6D 52 31 35 2E 32 38 6D",
+      "ascii": "W10159103T0021I46.43V709.7mR15.28m",
+      "fields": [
+        {
+          "name": "gear",
+          "offset": 6,
+          "length": 1,
+          "hex": "31",
+          "ascii": "1",
+          "value": "100A",
+          "description": "测试档位，1代表100A"
+        },
+        {
+          "name": "set_time",
+          "offset": 7,
+          "length": 4,
+          "hex": "30 31 35 39",
+          "ascii": "0159",
+          "value": {
+            "minute": 1,
+            "second": 59,
+            "text": "01分59秒"
+          },
+          "description": "测试时间设置"
+        },
+        {
+          "name": "print_mode",
+          "offset": 11,
+          "length": 1,
+          "hex": "31",
+          "ascii": "1",
+          "value": "auto",
+          "description": "1代表测试结果自动打印，0代表手动打印"
+        },
+        {
+          "name": "alarm_status",
+          "offset": 12,
+          "length": 1,
+          "hex": "30",
+          "ascii": "0",
+          "value": "no_alarm",
+          "description": "0代表从机无报警"
+        },
+        {
+          "name": "test_status",
+          "offset": 13,
+          "length": 1,
+          "hex": "33",
+          "ascii": "3",
+          "value": "testing",
+          "description": "3代表测试状态，4测完状态，2计算增益，1测试准备状态，0就绪态"
+        },
+        {
+          "name": "tested_time",
+          "marker": "T",
+          "offset": 14,
+          "length": 5,
+          "hex": "54 30 30 32 31",
+          "ascii": "T0021",
+          "value": {
+            "minute": 0,
+            "second": 21,
+            "text": "00分21秒"
+          },
+          "description": "已测试时间"
+        },
+        {
+          "name": "test_current",
+          "marker": "I",
+          "offset": 19,
+          "length": 6,
+          "hex": "49 34 36 2E 34 33",
+          "ascii": "I46.43",
+          "value": 46.43,
+          "unit": "A",
+          "description": "测试电流"
+        },
+        {
+          "name": "test_voltage",
+          "marker": "V",
+          "offset": 25,
+          "length": 7,
+          "hex": "56 37 30 39 2E 37 6D",
+          "ascii": "V709.7m",
+          "value": 709.7,
+          "unit": "mV",
+          "description": "测试电压"
+        },
+        {
+          "name": "test_resistance",
+          "marker": "R",
+          "offset": 32,
+          "length": 8,
+          "hex": "52 31 35 2E 32 38 6D",
+          "ascii": "R15.28m",
+          "value": 15.28,
+          "unit": "mΩ",
+          "description": "测试电阻"
+        }
+      ]
+    },
+    "checksum_or_xor": {
+      "offset": 40,
+      "length": 1,
+      "hex": "15",
+      "description": "校验位/XOR，具体算法按协议定义"
+    },
+    "tail": {
+      "offset": 41,
+      "length": 1,
+      "hex": "0D",
+      "description": "报文尾"
+    }
+  },
+  "dict": {
+    "gear": {
+      "1": "100A"
+    },
+    "print_mode": {
+      "0": "manual",
+      "1": "auto"
+    },
+    "alarm_status": {
+      "0": "no_alarm"
+    },
+    "test_status": {
+      "0": "ready",
+      "1": "prepare",
+      "2": "calculate_gain",
+      "3": "testing",
+      "4": "finished"
+    }
+  },
+  "parsed_result": {
+    "slave_address": "56",
+    "gear": "100A",
+    "set_time": "01分59秒",
+    "print_mode": "auto",
+    "alarm_status": "no_alarm",
+    "test_status": "testing",
+    "tested_time": "00分21秒",
+    "test_current": {
+      "value": 46.43,
+      "unit": "A"
+    },
+    "test_voltage": {
+      "value": 709.7,
+      "unit": "mV"
+    },
+    "test_resistance": {
+      "value": 15.28,
+      "unit": "mΩ"
+    }
+  }
+}

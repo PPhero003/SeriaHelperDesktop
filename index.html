@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>串口助手 Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar glass-panel">
+        <div class="brand-block">
+          <div class="brand-icon">⚡</div>
+          <div>
+            <p class="eyebrow">Serial Workbench</p>
+            <h1>串口助手 Pro</h1>
+          </div>
+        </div>
+
+        <nav class="nav-group">
+          <button class="nav-item active" data-view="serial">串口管理</button>
+          <button class="nav-item" data-view="commands">发送指令</button>
+          <button class="nav-item" data-view="logs">日志显示</button>
+          <button class="nav-item" data-view="rules">规则配置</button>
+          <button class="nav-item" data-view="settings">设置中心</button>
+        </nav>
+
+        <section class="mini-card">
+          <p class="mini-label">当前状态</p>
+          <div id="statusBadge" class="status-pill offline">未连接</div>
+          <ul class="mini-stats">
+            <li>端口 <strong id="statusPort">未选择</strong></li>
+            <li>波特率 <strong id="statusBaud">115200</strong></li>
+            <li>校验位 <strong>8N1</strong></li>
+          </ul>
+        </section>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar glass-panel">
+          <div>
+            <p class="eyebrow">专业调试工作台</p>
+            <h2>高级串口调试界面</h2>
+          </div>
+          <div class="topbar-actions">
+            <button id="refreshPortsBtn" class="ghost-btn" type="button">刷新端口</button>
+            <select id="portSelect" class="mini-select">
+              <option value="">请选择串口</option>
+            </select>
+            <select id="baudRate" class="mini-select">
+              <option value="9600">9600</option>
+              <option value="115200" selected>115200</option>
+              <option value="230400">230400</option>
+              <option value="460800">460800</option>
+            </select>
+            <button id="connectBtn" class="primary-btn" type="button">连接串口</button>
+          </div>
+        </header>
+
+        <section class="hero-grid">
+          <article class="glass-panel hero-card accent-card">
+            <p class="mini-label">连接状态</p>
+            <h3>设备在线 · 运行稳定</h3>
+            <p>支持多端口切换、HEX/ASCII 显示、自动日志、快速命令发送与规则配置。</p>
+            <div class="hero-tags">
+              <span>实时监控</span>
+              <span>高亮规则</span>
+              <span>命令模板</span>
+            </div>
+          </article>
+
+          <article class="glass-panel stat-grid">
+            <div class="stat-box">
+              <p>发送字节</p>
+              <strong>1,248</strong>
+            </div>
+            <div class="stat-box">
+              <p>接收字节</p>
+              <strong>3,421</strong>
+            </div>
+            <div class="stat-box">
+              <p>错误帧</p>
+              <strong>0</strong>
+            </div>
+            <div class="stat-box">
+              <p>命令组</p>
+              <strong>8</strong>
+            </div>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="glass-panel panel-large">
+            <div class="panel-heading">
+              <div>
+                <p class="mini-label">发送指令</p>
+                <h3>自定义按键指令</h3>
+              </div>
+              <button id="addCommandBtn" class="ghost-btn small" type="button">新增按键</button>
+            </div>
+
+            <div class="command-toolbar">
+              <input class="search-input" type="text" placeholder="搜索命令 / 分组 / 标签" />
+              <button class="chip active">全部</button>
+              <button class="chip">测试</button>
+              <button class="chip">调试</button>
+              <button class="chip">设备</button>
+            </div>
+
+            <div id="commandButtonGrid" class="button-grid"></div>
+
+            <div class="send-box glass-panel inner-card">
+              <div class="panel-heading compact">
+                <div>
+                  <p class="mini-label">快速发送</p>
+                  <h3>手动发送指令</h3>
+                </div>
+              </div>
+              <div class="send-row">
+                <input id="sendInput" class="search-input" type="text" value="AT+VER?" />
+                <select id="sendMode" class="mini-select">
+                  <option value="ascii">ASCII</option>
+                  <option value="hex">HEX</option>
+                </select>
+                <button id="sendBtn" class="primary-btn" type="button">发送</button>
+              </div>
+            </div>
+          </article>
+
+          <aside class="glass-panel panel-side">
+            <div class="panel-heading">
+              <div>
+                <p class="mini-label">属性配置</p>
+                <h3>当前按键设置</h3>
+              </div>
+            </div>
+
+            <label>
+              <span>按键名称</span>
+              <input id="cmdNameInput" type="text" value="读版本" />
+            </label>
+            <label>
+              <span>发送内容</span>
+              <textarea id="cmdTextInput" rows="3">AT+VER?</textarea>
+            </label>
+            <label>
+              <span>发送模式</span>
+              <select id="cmdModeSelect">
+                <option value="ascii">ASCII</option>
+                <option value="hex">HEX</option>
+              </select>
+            </label>
+            <label class="inline-row">
+              <span>自动换行</span>
+              <input id="cmdAutoLineInput" type="checkbox" checked />
+            </label>
+            <label>
+              <span>延时</span>
+              <input id="cmdDelayInput" type="number" value="100" />
+            </label>
+            <label>
+              <span>重复次数</span>
+              <input id="cmdRepeatInput" type="number" value="1" />
+            </label>
+            <div class="action-row">
+              <button id="saveCommandBtn" class="primary-btn" type="button">保存按键</button>
+              <button id="deleteCommandBtn" class="ghost-btn" type="button">删除按键</button>
+            </div>
+          </aside>
+        </section>
+
+        <section class="content-grid lower-grid">
+          <article class="glass-panel panel-large">
+            <div class="panel-heading">
+              <div>
+                <p class="mini-label">收发日志</p>
+                <h3>实时日志与高亮显示</h3>
+              </div>
+              <div class="segment-group">
+                <button class="chip active">ASCII</button>
+                <button class="chip">HEX</button>
+              </div>
+            </div>
+
+            <div id="logList" class="log-list">
+              <div class="log-row sent"><strong>发送</strong>  AT+VER? <span>12:44:20</span></div>
+              <div class="log-row recv"><strong>接收</strong>  OK:V1.2.0 <span>12:44:20</span></div>
+              <div class="log-row warn"><strong>警告</strong>  校验失败，尝试重发 <span>12:44:21</span></div>
+            </div>
+          </article>
+
+          <article class="glass-panel panel-side">
+            <div class="panel-heading">
+              <div>
+                <p class="mini-label">规则配置</p>
+                <h3>协议自动解析</h3>
+              </div>
+            </div>
+
+            <label>
+              <span>协议规则（JSON）</span>
+              <textarea id="protocolRule" rows="5">{"separator":" ","fields":[{"name":"设备ID","start":0,"length":1,"type":"hex"},{"name":"温度","start":1,"length":1,"type":"int"},{"name":"状态","start":2,"length":1,"type":"hex"}]}</textarea>
+            </label>
+
+            <label>
+              <span>示例数据</span>
+              <textarea id="protocolInput" rows="3">AA 19 01 7F</textarea>
+            </label>
+
+            <button id="parseBtn" class="primary-btn" type="button">运行解析</button>
+
+            <div id="protocolResult" class="protocol-result">
+              <p class="mini-label">解析结果会显示在这里。</p>
+            </div>
+
+            <div class="rule-list" style="margin-top: 12px;">
+              <div class="rule-item">
+                <span>收到 OK</span>
+                <span class="tag success">绿色高亮</span>
+              </div>
+              <div class="rule-item">
+                <span>收到 ERR</span>
+                <span class="tag danger">红色提示</span>
+              </div>
+              <div class="rule-item">
+                <span>收到 CRC</span>
+                <span class="tag warning">黄色警告</span>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
