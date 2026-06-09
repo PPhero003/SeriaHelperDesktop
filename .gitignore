@@ -38,3 +38,6 @@ Desktop.ini
 *.bak
 *.log
 ~$*
+
+# Local release archives
+SerialHelperDesktop.zip
